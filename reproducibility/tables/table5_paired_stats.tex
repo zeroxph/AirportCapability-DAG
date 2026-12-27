@@ -1,0 +1,13 @@
+\begin{tabular}{lcccccc}
+\toprule
+Paired Contrast (Prefill / Engine $-$ Baseline) & $\Delta$ Exact (pp) & 95\% Boot.\ CI (pp) & Exact $p$ & Holm $p$ & $\Delta$ Over.\ (pp) & Speedup \\
+\midrule
+\texttt{Qwen} T1 (320-tok): M4 Prefill $-$ M1 Direct RAG & $+75.0$ & $[+58.3,\,+91.7]$ & $7.63\times10^{-6}$ & $4.58\times10^{-5}$ & $-75.0$ & $1.37\times$ \\
+\texttt{Qwen} T1 (320-tok): M4 Prefill $-$ M2 Prompt-CoT & $+37.5$ & $[+20.8,\,+58.3]$ & 0.0039 & 0.0156 & $-37.5$ & $1.43\times$ \\
+\texttt{Qwen} T2 (512-tok): B4 Engine $-$ B1 Text RAG & $+58.3$ & $[+33.3,\,+83.3]$ & 0.0156 & 0.1094 & $-25.0$ & 0.46$\times$ \\
+\texttt{Qwen} Raw (512-tok): Ledger+Engine $-$ Direct & $+56.3$ & $[+31.3,\,+81.3]$ & 0.003906 & 0.03125 & $-31.3$ & 0.89$\times$ \\
+\texttt{R1} T1 (512-tok): M4 Narrative $-$ M1 Direct RAG & $+33.3$ & $[+12.5,\,+54.2]$ & 0.02148 & 0.1289 & $-29.2$ & 3.14$\times$ \\
+\texttt{R1} T1 (512-tok): M4 Narrative $-$ M2 Prompt-CoT & $+29.2$ & $[+4.2,\,+54.2]$ & 0.06543 & 0.3271 & $-45.8$ & 3.24$\times$ \\
+\texttt{R1} Raw (512-tok): Ledger+Engine $-$ Direct & $+12.5$ & $[+0.0,\,+31.3]$ & 0.5 & 1 & $-6.3$ & 1.74$\times$ \\
+\bottomrule
+\end{tabular}

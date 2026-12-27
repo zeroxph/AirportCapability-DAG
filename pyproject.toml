@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p3tree"
+version = "1.0.0"
+description = "Exact bidirectional service-DAG propagation and evidence eligibility engine for auditable post-disaster airport capability assessment"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Lunjun Fan", email = "zeroxph@126.com"}]
+dependencies = ["numpy>=1.26"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

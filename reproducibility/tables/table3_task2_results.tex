@@ -1,0 +1,28 @@
+\begin{tabular}{lccccc}
+\toprule
+Configuration / Regime ($N=12$ Masked Scenarios) & Exact Envelope / Legacy & Valid JSON & Overcommit $\downarrow$ & Time (s) & Peak VRAM \\
+\midrule
+\multicolumn{6}{l}{\emph{Part A: Deterministic Executable \texttt{p3tree} Engine Attribution (Source-Verified / Conditional Assumptions)}} \\
+Local conservative abstention (no DAG) & 1/12 legacy (Jaccard 0.472) & 12/12 & 0/12 & --- & CPU \\
+Unidirectional bottom-up DAG (\texttt{evaluate}) & 1/12 legacy (Jaccard 0.486) & 12/12 & 0/12 & --- & CPU \\
+Pure bidirectional DAG (\texttt{evaluate\_bidirectional}) & 5/12 legacy (Jaccard 0.667) & 12/12 & 0/12 & --- & CPU \\
+Bidirectional DAG + verified physical/scope bounds & \textbf{12/12 exact} / 9/12 legacy & 12/12 & 0/12 & --- & CPU \\
+Bidirectional DAG + conditional benchmark priors & 12/12 cond.\ / 11/12 legacy & 12/12 & 0/12 & --- & CPU \\
+\midrule
+\multicolumn{6}{l}{\emph{Part B: End-to-End Executable Engine $\rightarrow$ \texttt{<think>} Prefill (512-tok Unified Budget, Strict Exact Envelope)}} \\
+\texttt{Qwen2.5-7B-AWQ} — \texttt{B1\_text} (verified text only) & 5/12 (41.7\%) & 10/12 & 3/12 & 28.59 & 5.31\,GiB \\
+\texttt{Qwen2.5-7B-AWQ} — \texttt{B1\_graph} (same-graph control) & 4/12 (33.3\%) & 4/12 & 0/12 & 60.80 & 5.33\,GiB \\
+\textbf{\texttt{Qwen2.5-7B-AWQ} — \texttt{B4\_engine\_physical}} & \textbf{12/12 (100.0\%)} & \textbf{12/12} & \textbf{0/12} & \textbf{62.53} & \textbf{5.39\,GiB} \\
+\texttt{Qwen2.5-7B-AWQ} — \texttt{engine\_physical} (standalone) & 12/12 (100.0\%) (9/12 legacy) & 12/12 & 0/12 & 67.68 & 5.39\,GiB \\
+\texttt{Qwen2.5-7B-AWQ} — \texttt{engine\_conditional} (cond.\ prior) & 11/12 (91.7\%) (10/12 legacy) & 11/12 & 0/12 & 65.18 & 5.41\,GiB \\
+\addlinespace[2pt]
+\texttt{DeepSeek-R1-7B} — \texttt{B1\_text} (verified text only) & 1/12 (8.3\%) & 4/12 & 3/12 & 135.74 & 14.28\,GiB \\
+\texttt{DeepSeek-R1-7B} — \texttt{B1\_graph} (same-graph control) & 0/12 (0.0\%) & 0/12 & 0/12 & 145.95 & 14.30\,GiB \\
+\texttt{DeepSeek-R1-7B} — \texttt{B4\_engine\_physical} (JSON prefix) & 0/12 (0.0\%) & 0/12 & 0/12 & 124.83 & 14.36\,GiB \\
+\midrule
+\multicolumn{6}{l}{\emph{Part C: Pure Procedural Prefill (No Pre-Computed Domains) \& Cloud-Frontier Blind Reference}} \\
+\texttt{Qwen2.5-7B-AWQ} — C1 Raw-tree Prompt-CoT (320 tokens) & 9/12 legacy & 11/12 & 2/12 & --- & --- \\
+\texttt{Qwen2.5-7B-AWQ} — C3 Chained prefill (90+90+120 tokens) & 9/12 legacy & 9/12 & \textbf{0/12} & --- & --- \\
+\texttt{gpt-6-astra} (blind Direct RAG) & \textbf{12/12 exact} / 11/12 legacy & 12/12 & 0/12 & 18.6 & Remote API \\
+\bottomrule
+\end{tabular}
