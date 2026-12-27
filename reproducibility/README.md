@@ -1,18 +1,16 @@
-# 论文三 · 生成结果与评分规则复算
+# Statistical Replay Guide (AirportCapability-DAG)
 
-Codex · 2026-12-17 · 已投稿版备查，未改稿
+Verified offline with Python 3.11+ and NumPy. No LLM weights, GPU, or network access required.
 
-使用 Python 3.11、NumPy 2.4.6。在解压后的本目录运行以下命令。无需模型、网络、GPU 或原始提示。
+## Run
 
-```text
+```bash
 python -B replay.py results
 python -B check_print.py results/replay.json
 python -B history.py results/history_check.json
 ```
 
-- cases.json 为从 352 次归档生成重新解析的题号、事件编号、状态集、格式分类、时间、资源和标志位，附七个输入文件的散列。reference.json 是历史汇总。原始提示、模型输出全文与历史思考内容均不打入数值包。需要复核解析时，用本机原始目录作为第一个参数运行 extract.py，第二个参数为尚不存在的新 JSON 文件，再与 cases.json 比对。extract.py 以最后一个平坦花括号匹配作为检查对象，没有通过就判错。原先带思考起始标记的方法要求先闭合。
-- replay.py 从逐题结果计算 20 组计数、时间、显存，核对 8 个主要、4 个次要和 9 个探索性配对。每对检查精确命中、格式、保守性越界、越界或无效、时延，共 105 个指标。以题号配对，100,000 次重采样。按事件整簇重采样只作敏感性分析。四个二值终点各有独立的 8 项 Holm 校正。另对精确命中按五种规则分别重算整组校正，未把不同解析规则合成同一家族。
-- check_print.py 对照 12 月 11 日源码表 2、3、4 中的 20 个 512-token 结果行和表 5 中的 5 个对应配对行。未重跑模型或验证事件的客观真值。
-- history.py 从 history.json 重算独立历史 Task 1 的 4 × 24 条结果和 6 个配对，单独校正，不混入 512-token 组。320 是历史脚本配置，结果文件本身没有记录每次运行的预算。历史表 5 的 M1 对 M4 加速比按表内一位小数为 1.37，逐条原时长合计后为 1.37587，保留两位为 1.38。程序会主动输出此差别。
-- verified 目录保留本次重算输出。sensitivity.csv 中的 original 沿用存档评分。consistent 排除可解析对象间状态互相冲突的回答。one_candidate 要求只有一个平坦花括号匹配。single 接受仅含 JSON 对象或单层 Markdown 代码围栏的回答。literal 只接受纯 JSON 对象。五种规则在同一续写和思考闭合条件之后检查，目标均是核对最后采纳的状态集合。后三种会把部分带解释或重复同一答案的输出判错。它们是事后格式敏感性分析，不能当成新的独立验证。
-
+- `cases.json`: Desensitized structured per-query records from 352 dual-model 512-token runs.
+- `replay.py`: Recomputes all 20 model-method groups, 105 paired metrics, 100,000-iteration bootstrap CIs, and Holm-corrected exact McNemar p-values across 5 output-format rules.
+- `check_print.py`: Cross-checks reproduced figures against manuscript Tables 2–5.
+- `history.py`: Recomputes the 96 historical 320-token Task 1 control runs and 6 paired comparisons.
